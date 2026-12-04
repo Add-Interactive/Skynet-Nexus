@@ -1,5 +1,5 @@
 // AGI/ASI countdown predictions — loaded before app.js
-// Updated 2026-11-27. Source: public statements from each predictor.
+// Updated 2026-12-04. Source: public statements from each predictor.
 const AGI_PREDICTIONS = {
   elon: {
     name: 'Elon Musk',
@@ -33,8 +33,8 @@ const AGI_PREDICTIONS = {
     name: 'Leopold Aschenbrenner',
     credits: 'Founder of Aschenbrenner GP. Former OpenAI Superalignment team researcher. Author of the famous AGI paper "Situational Awareness".',
     date: new Date('2028-12-31T23:59:59'),
-    desc: 'Leopold Aschenbrenner predicts that current trends will yield drop-in AGI/superintelligence by 2027/2028.',
-    link: 'https://situational-awareness.ai/'
+    desc: 'Aschenbrenner doubled down in a 167-page Situational Awareness LP investor letter (Nov 2026, reported by Ctech on Nov 29): AI could automate 50% of leading labs\' R&D by June 2027 and 95% by November 2027, 2027 will deliver roughly three years of progress in one, and "full-on superintelligence" follows in 2028 — "2027 might be the last year that feels vaguely normal." His AGI-by-2027 / superintelligence-by-2028 call from "Situational Awareness" (2024) is unchanged.',
+    link: 'https://www.calcalistech.com/ctechnews/article/zcym6qyg7'
   },
   legg: {
     name: 'Shane Legg',
