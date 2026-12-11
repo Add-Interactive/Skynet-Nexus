@@ -1,5 +1,5 @@
 // AGI/ASI countdown predictions — loaded before app.js
-// Updated 2026-12-04. Source: public statements from each predictor.
+// Updated 2026-12-11. Source: public statements from each predictor.
 const AGI_PREDICTIONS = {
   elon: {
     name: 'Elon Musk',
@@ -40,15 +40,15 @@ const AGI_PREDICTIONS = {
     name: 'Shane Legg',
     credits: 'Co-founder & Chief AGI Scientist at Google DeepMind. Pioneer in formal mathematical definitions and tests of AGI.',
     date: new Date('2028-12-31T23:59:59'),
-    desc: 'Legg raised his long-held forecast on X (Nov 25, 2026): "I now think it\'s over 50% likely that we\'ll have Minimal AGI before 2028. We\'re getting close now" — giving a provisional estimate of ~65%, up from the 50% chance of human-level machine intelligence by 2028 he had held since ~2009 and reaffirmed at the University of Auckland (Nov 11, 2026). His "minimal bar" for AGI: an AI that can do all the cognitive tasks people typically can.',
-    link: 'https://officechai.com/ai/around-65-likely-well-get-minimal-agi-before-2028-google-deepminds-shane-legg/'
+    desc: 'Legg raised his forecast again on X (Dec 9, 2026): asked whether a meeting with someone tracking key AI-progress metrics had changed his thinking, he replied \'A little. I\'m now at 70% by 2028\' — his personal probability for Minimal AGI by 2028 now 70%, up from ~65% on Nov 25, 2026 and the 50% he had held since ~2009. His "minimal bar" for AGI: an AI that can do all the cognitive tasks people typically can.',
+    link: 'https://cryptobriefing.com/shane-legg-minimal-agi-70-percent-2028/'
   },
   suleyman: {
     name: 'Mustafa Suleyman',
     credits: 'CEO of Microsoft AI. Co-founder of Google DeepMind & Inflection AI (Pi). Pioneer in consumer AI agents.',
-    date: new Date('2027-11-30T23:59:59'),
-    desc: 'Suleyman told the FT (May 2026) that AI will reach human-level performance on most professional computer tasks within 12-18 months — but clarified in June 2026 he meant automating sub-tasks (emails, decks), not replacing entire jobs, and on Oct 7, 2026 backed Acemoglu\'s estimate that AI will replace only ~5% of human work over the next decade: "Even 99% accuracy isn\'t enough for full automation. The last 1% is the hard part."',
-    link: 'https://www.windowslatest.com/2026/10/07/ai-wont-take-your-job-anytime-soon-microsofts-ai-boss-says-only-5-of-human-work-will-be-replaced-in-10-years/'
+    date: new Date('2028-12-31T23:59:59'),
+    desc: 'Suleyman pushed his timeline out at Fortune Brainstorm AI in San Francisco (Dec 7, 2026): models will "exceed human-level performance on many, if not most, digital knowledge work tasks — I think likely in \'27, but certainly by \'28." That narrows and extends his Feb 2026 FT claim of human-level performance on most, if not all, professional tasks within 12-18 months. He still stresses safety, alignment and containment as the priority as capabilities scale.',
+    link: 'https://startupfortune.com/mustafa-suleyman-pushes-his-ai-white-collar-jobs-deadline-out-to-2028/'
   },
   ilya: {
     name: 'Ilya Sutskever',
@@ -68,8 +68,8 @@ const AGI_PREDICTIONS = {
     name: 'Demis Hassabis',
     credits: 'CEO & Co-founder of Google DeepMind. Led development of AlphaGo, AlphaFold, and Gemini models. Pioneer in reinforcement learning.',
     date: new Date('2029-06-30T23:59:59'),
-    desc: 'Hassabis compressed his window in a WSJ Magazine profile (Oct 21, 2026): "It\'s soon. I\'m updating nearer and nearer" — AGI now within two to three years (~2028–2029), down from "maybe 2030, plus or minus a year" (Stanford GSB, May 2026). Still holds his "Einstein test" as the AGI bar.',
-    link: 'https://aiweekly.co/alerts/hassabis-trims-agi-window-to-two-to-three-years-in-wsj-profile'
+    desc: 'Hassabis reaffirmed his window in conversation with MIT President Sally Kornbluth at the McGovern Institute (Dec 3, 2026; video posted Dec 8): "I always imagined around this time, you know, the foothills of the singularity, maybe we\'re just a few years out now from AGI" — consistent with his WSJ Magazine profile (Oct 21, 2026) putting AGI within two to three years (~2028-2029), down from "maybe 2030, plus or minus a year" (Stanford GSB, May 2026). Still holds his "Einstein test" as the AGI bar.',
+    link: 'https://aifrontierpost.com/articles/hassabis-mit-interview-why-he-left-deepmind-ceo-role/'
   },
   carmack: {
     name: 'John Carmack',
