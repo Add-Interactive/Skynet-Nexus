@@ -1437,6 +1437,52 @@ router.patch('/articles/:slug', (req, res) => {
   }
 });
 
+// DELETE /admin/articles/:slug — delete a published article by slug.
+// Works for auto-published stories, which are cleared from the review queue on
+// publish (the scheduler sweeps published rows out of queued_stories after
+// each drop, so DELETE /stories/published/:id 404s for them and Reject only
+// flips a queue status). Removes the article JSON file from disk and the
+// manifest entry.
+router.delete('/articles/:slug', (req, res) => {
+  try {
+    const slug = String(req.params.slug || '');
+    if (!slug) return res.status(400).json({ error: 'slug required' });
+
+    const manifestPath = path.join(DATA_DIR, 'manifest.json');
+    let manifest = {};
+    try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); }
+    catch (e) { return res.status(500).json({ error: 'cannot read manifest' }); }
+    const articles = Array.isArray(manifest.articles) ? manifest.articles : [];
+    const index = articles.findIndex(a => a && (a.slug === slug || a.id === slug || (typeof a.id === 'string' && a.id.endsWith('-' + slug))));
+    if (index === -1) return res.status(404).json({ error: 'article not found' });
+    const entry = articles[index];
+    if (!entry.path || typeof entry.path !== 'string') return res.status(500).json({ error: 'article has no file path' });
+
+    // Resolve the article JSON file; keep it inside DATA_DIR/articles.
+    // Manifest paths look like "data/articles/2026-10-05/<slug>.json" — the
+    // leading data/ is relative to the volume root, so strip it for DATA_DIR.
+    const articlesDir = path.resolve(path.join(DATA_DIR, 'articles'));
+    const relPath = entry.path.replace(/^(\.\/)?data\//, '');
+    const artPath = path.resolve(path.join(DATA_DIR, relPath));
+    if (artPath !== articlesDir && !artPath.startsWith(articlesDir + path.sep)) {
+      return res.status(400).json({ error: 'invalid article path' });
+    }
+    if (fs.existsSync(artPath)) {
+      fs.unlinkSync(artPath);
+      console.log(`[admin-routes] Deleted JSON file from disk: ${artPath}`);
+    }
+
+    articles.splice(index, 1);
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
+    console.log(`[admin-routes] Removed entry from manifest.json for: ${entry.id}`);
+
+    logAction(req.adminUser.id, 'article.delete', 'article', entry.id, { slug: entry.slug }, clientIp(req));
+    res.json({ ok: true, id: entry.id, slug: entry.slug });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // DELETE /admin/stories/published/:id — delete published post from DB, disk JSON, and manifest
 router.delete('/stories/published/:id', (req, res) => {
   try {
