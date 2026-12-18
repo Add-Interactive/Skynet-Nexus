@@ -1,12 +1,12 @@
 // AGI/ASI countdown predictions — loaded before app.js
-// Updated 2026-12-11. Source: public statements from each predictor.
+// Updated 2026-12-18. Source: public statements from each predictor.
 const AGI_PREDICTIONS = {
   elon: {
     name: 'Elon Musk',
     credits: 'Founder of xAI, Tesla, & SpaceX. Creator of Grok AI models. Co-founder of OpenAI. Directing massive GPU compute clusters.',
     date: new Date('2027-12-31T23:59:59'),
-    desc: 'Musk endorsed a 2027 AGI/ASI arrival call on X (Sept 28, 2026), replying "Accurate" to a post predicting major US labs achieve proper AGI in 2027 and move quickly toward ASI — and posted he "really felt the AGI profoundly this time" as Grok 5 is positioned as xAI\'s first AGI candidate.',
-    link: 'https://www.latestly.com/socially/technology/elon-musk-backs-2027-predictions-tech-billionaire-agrees-that-us-ai-labs-will-achieve-proper-agi-and-work-on-asi-7623441.html'
+    desc: 'Musk put the probability of superhuman AI by the end of 2028 at "~100%" on X (Dec 11, 2026), replying to a Dec 10 Anthropic Institute working paper whose authors guessed a better-than-even chance that, absent pacing efforts, AI will be vastly more capable than the best humans at most cognitive tasks by end-2028. His AGI call is unchanged: AI able to beat humans across fields and do any digital task by end-2027, allowing until 2028 at the latest.',
+    link: 'https://hahuprime.com/musk-superhuman-ai-2028-near-certain/'
   },
   jensen: {
     name: 'Jensen Huang',
