@@ -1,0 +1,170 @@
+/* ============================================================================
+   Skynet Nexus — Christmas Makeover (seasonal overlay)
+   ----------------------------------------------------------------------------
+   Purely presentational. Every rule is scoped under `body.xmas`, a class that
+   /assets/js/xmas.js adds only while the season flag is on — so with the flag
+   off (or JS disabled) this file changes nothing at all.
+
+   TO REMOVE AFTER THE HOLIDAYS: revert the commit that added this file,
+   xmas.js, and the two include lines in each page's <head>. Nothing else in
+   the site depends on this file.
+   ========================================================================== */
+
+body.xmas {
+  --xmas-green: #1e9e4a;
+  --xmas-green-deep: #14532d;
+  --xmas-red: #d42436;
+  --xmas-cranberry: #a41230;
+  --xmas-gold: #f2b33d;
+  --xmas-gold-deep: #b97f14;
+  --xmas-cream: #fff7e6;
+  --xmas-festive-border: linear-gradient(90deg,
+      var(--xmas-green) 0%, var(--xmas-gold) 25%, var(--xmas-red) 50%,
+      var(--xmas-gold) 75%, var(--xmas-green) 100%);
+}
+
+/* Slightly deeper gold on light backgrounds so accents stay readable. */
+html[data-theme="light"] body.xmas {
+  --xmas-gold: #c98f1b;
+  --xmas-gold-deep: #9a6a0d;
+}
+
+/* --- Snowfall canvas (built by xmas.js) ------------------------------------
+   position:fixed can be trapped by game-ui.css's `body { perspective: 1200px }`
+   (fixed elements anchor to the document, not the viewport). xmas.js detects
+   that at runtime and counter-translates the canvas on scroll, the same
+   approach PR #197 used for the starfield. Never intercepts clicks. */
+#xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* --- Garland / string of lights (SVG built by xmas.js) --------------------- */
+.xmas-garland {
+  display: block;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+  user-select: none;
+}
+.xmas-garland svg { display: block; width: 100%; height: 34px; }
+
+/* Inside the flex game HUD bar, the garland takes its own full-width row. */
+body.xmas .game-hud-bar { flex-wrap: wrap; }
+body.xmas .game-hud-bar .xmas-garland { flex: 0 0 100%; order: -1; }
+
+/* Fallback placement on pages with no masthead: floats over the page top. */
+.xmas-garland--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+}
+
+.xmas-bulb { animation: xmas-twinkle 2.6s ease-in-out infinite; }
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* --- "Merry Christmas" ribbon badge (inserted by xmas.js) ------------------- */
+.xmas-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--xmas-gold);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--xmas-cranberry), var(--xmas-red));
+  color: var(--xmas-cream);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.xmas-ribbon::before,
+.xmas-ribbon::after {
+  content: "\2605"; /* star */
+  color: var(--xmas-gold);
+  font-size: 0.7rem;
+}
+
+/* --- Masthead / footer festive trim ----------------------------------------- */
+body.xmas .topbar {
+  border-bottom: 3px solid transparent;
+  border-image: var(--xmas-festive-border) 1;
+}
+body.xmas .game-hud-bar {
+  border-bottom: 3px solid transparent;
+  border-image: var(--xmas-festive-border) 1;
+}
+body.xmas .footer {
+  border-top: 3px solid transparent;
+  border-image: var(--xmas-festive-border) 1;
+}
+
+/* --- Buttons ---------------------------------------------------------------- */
+body.xmas .btn-primary,
+body.xmas .nx-btn-primary {
+  background: linear-gradient(135deg, var(--xmas-green), var(--xmas-green-deep));
+  border: 1px solid var(--xmas-gold);
+  color: #fff;
+}
+body.xmas .btn-secondary,
+body.xmas .nx-btn {
+  border-color: rgba(242, 179, 61, 0.55);
+}
+
+/* --- Cards: a dusting of snow on top, gold glow on hover --------------------- */
+body.xmas .news-card,
+body.xmas .post-card,
+body.xmas .creator-card,
+body.xmas .poll-card,
+body.xmas .countdown-card,
+body.xmas .np-card,
+body.xmas .about-partner-card,
+body.xmas .card,
+body.xmas .mission-card,
+body.xmas .nx-tool-card,
+body.xmas .nx-dock-card {
+  border-top: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 6px 10px -6px rgba(255, 255, 255, 0.55),
+              0 0 0 1px rgba(30, 158, 74, 0.18);
+}
+body.xmas .news-card:hover,
+body.xmas .post-card:hover,
+body.xmas .creator-card:hover,
+body.xmas .card:hover,
+body.xmas .mission-card:hover,
+body.xmas .nx-tool-card:hover {
+  border-color: rgba(242, 179, 61, 0.6);
+  box-shadow: inset 0 6px 10px -6px rgba(255, 255, 255, 0.55),
+              0 0 18px rgba(242, 179, 61, 0.25);
+}
+
+/* --- Small festive accents ---------------------------------------------------- */
+body.xmas .chip:hover,
+body.xmas .cal-chip:hover {
+  border-color: var(--xmas-gold);
+}
+body.xmas .brand-name {
+  text-shadow: 0 0 14px rgba(242, 179, 61, 0.35);
+}
+html[data-theme="dark"] body.xmas h1 {
+  text-shadow: 0 0 22px rgba(242, 179, 61, 0.18);
+}
+body.xmas ::selection {
+  background: rgba(212, 36, 54, 0.55);
+}
+
+/* --- Reduced motion: no twinkle (xmas.js also skips the snowfall) ------------ */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none !important; }
+}
