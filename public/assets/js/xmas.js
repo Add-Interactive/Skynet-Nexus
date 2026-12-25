@@ -113,7 +113,17 @@
      symmetry, so every design is different. Designs are pre-rendered ONCE to
      small offscreen sprite canvases; the animation only stamps sprites (with
      a per-flake sinusoidal sway and a slow spin), so flakes stay round and
-     delicate — no per-frame path drawing and no streaks. */
+     delicate — no per-frame path drawing and no streaks.
+
+     ROUNDNESS GUARANTEES (Jeff, Dec 25: "the snow flakes are smushed"):
+     flakes are never scaled non-uniformly anywhere. Sprites are square,
+     the draw destination is square, the only transform is a true rotation
+     about the flake's centre, and sizeCanvas() pins the canvas element's
+     own CSS box in pixels to exactly the size its backing store was built
+     for — xmas.css sizes the canvas width/height:100%, which under the
+     body-perspective trap resolves against the whole document (not the
+     viewport) and had the browser stretching the snow scene — and every
+     flake in it — out of round. */
   function startSnow() {
     if (reducedMotion) return;               // respect prefers-reduced-motion
     var canvas = document.createElement('canvas');
@@ -229,7 +239,9 @@
         swayAmp: 0.25 + Math.random() * 0.6,
         swayFreq: 900 + Math.random() * 1400,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.012  // slow rotation while falling
+        spin: (Math.random() < 0.5 ? -1 : 1) * (0.10 + Math.random() * 0.30)
+        // slow spin in radians per second (about 6-23 deg/s), own direction
+        // per flake — real rotation about the centre, never a scale "tumble"
       };
     }
     function sizeCanvas() {
@@ -238,6 +250,14 @@
       H = window.innerHeight;
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
+      /* Pin the element's CSS box to exactly W x H px. The stylesheet's
+         width/height:100% resolves against the containing block, which on
+         perspective-trapped pages is the document body (full page height),
+         so the browser was rescaling this viewport-sized backing store
+         non-uniformly and squashing every flake. Inline pixel sizes win
+         over the stylesheet and keep the scale 1:1 on every page. */
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var target = Math.min(130, Math.floor((W * H) / 14000));
       while (flakes.length < target) flakes.push(newFlake(true));
@@ -248,9 +268,12 @@
 
     var raf = null;
     var last = 0;
+    var prev = 0;
     function tick(now) {
       raf = window.requestAnimationFrame(tick);
       if (now - last < 33) return;            // ~30fps is plenty for snow
+      var dt = prev ? Math.min((now - prev) / 1000, 0.1) : 0.033;
+      prev = now;
       last = now;
       if (trapped) {
         canvas.style.transform = 'translateY(' + (window.pageYOffset || 0) + 'px)';
@@ -260,10 +283,13 @@
         var f = flakes[i];
         f.y += f.speed;
         f.x += Math.sin(now / f.swayFreq + f.phase) * f.swayAmp * 0.5;
-        f.angle += f.spin;
+        f.angle += f.spin * dt;              // spin is radians per second
         if (f.y > H + f.size) { flakes[i] = newFlake(false); continue; }
         if (f.x > W + f.size) f.x = -f.size;
         if (f.x < -f.size) f.x = W + f.size;
+        /* Rotation only: translate to the flake's centre, rotate, stamp
+           the square sprite at a square destination. No scale() anywhere,
+           so a flake is round at every angle of its spin. */
         ctx.save();
         ctx.translate(f.x, f.y);
         ctx.rotate(f.angle);
